@@ -1,0 +1,31 @@
+services:
+  # Web Service
+  - type: web
+    name: streetotp-license-server
+    runtime: node
+    plan: free
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: ADMIN_USERNAME
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: algenis2506@gmail.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LICENSE_SECRET_KEY
+        generateValue: true
+
+  # PostgreSQL Database
+  - type: pserv
+    name: streetotp-postgres
+    plan: free
+    databaseName: streetotp_licenses
+    user: streetotp_user
